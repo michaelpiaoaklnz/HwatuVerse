@@ -2,32 +2,37 @@
 
 A web-based implementation of the traditional Korean Go-Stop (Hwatu) card game built with ASP.NET Core MVC.
 
-## Features
+## Current Features
 
-### Implemented
+### Core Gameplay
 
 * 48-card Hwatu deck
 * Player vs Computer gameplay
 * Turn-based card matching
 * Draw pile mechanics
-* Automatic scoring engine
+* Capture system
+* Automatic game flow
+
+### Scoring System
+
 * Bright (Gwang) scoring
+* Wet Three Bright recognition
 * Godori scoring
-* Ribbon combinations
+* Ribbon combination scoring
+
+  * Red Poetry Ribbon
+  * Blue Ribbon
+  * Grass Ribbon
 * Double Junk support
 * Rain Bright recognition
-* Game Over summary screen
-* Score receipt system
+* Score receipt summary
 
-### In Progress
+### User Interface
 
-* Go / Stop mechanics
-* Ppeok
-* Jjok
-* Ttadak
-* Bomb
-* Shaking
-* Advanced AI strategy
+* Visual card board
+* Captured card display
+* End-game score breakdown
+* Responsive score receipt layout
 
 ---
 
@@ -36,7 +41,8 @@ A web-based implementation of the traditional Korean Go-Stop (Hwatu) card game b
 * ASP.NET Core 8 MVC
 * C#
 * Razor Views
-* HTML / CSS
+* HTML
+* CSS
 * Session State Management
 
 ---
@@ -45,9 +51,9 @@ A web-based implementation of the traditional Korean Go-Stop (Hwatu) card game b
 
 ### Prerequisites
 
-* .NET 8 SDK
+.NET 8 SDK
 
-Check installation:
+Verify installation:
 
 ```bash
 dotnet --version
@@ -72,7 +78,7 @@ dotnet restore
 dotnet run
 ```
 
-Application will be available at:
+Open:
 
 ```text
 https://localhost:5001
@@ -86,17 +92,17 @@ http://localhost:5000
 
 ---
 
-## Roadmap
+## Upcoming Features
 
-### Gameplay
+### Gameplay Rules
 
-* Official Go / Stop system
+* Go / Stop mechanics
 * Go Bonus
 * Go Bak
 * Pi Bak
 * Gwang Bak
 
-### Special Mechanics
+### Advanced Mechanics
 
 * Ppeok (뻑)
 * Jjok (쪽)
@@ -104,29 +110,25 @@ http://localhost:5000
 * Bomb (폭탄)
 * Shaking (흔들기)
 
+### AI Improvements
+
+* Strategic scoring decisions
+* Godori blocking
+* Ribbon blocking
+* Risk evaluation
+
 ### User Experience
 
-* Shuffle animation
 * Card dealing animation
 * Card movement animation
+* Shuffle animation
 * Sound effects
 * Mobile optimization
-
-### Future Enhancements
-
-* Online multiplayer
-* Leaderboards
-* User accounts
-* Match history
 
 ---
 
 ## Project Status
 
-Current Version:
+Version: MVP v1.0
 
-MVP v1.0
-
-Status:
-
-Active Development
+Status: Active Development
