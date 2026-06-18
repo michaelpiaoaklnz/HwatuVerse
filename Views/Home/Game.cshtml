@@ -35,17 +35,6 @@
                 Game Over
                 <a href="/Home/NewGame" class="new-game-link">New Game</a>
             </div>
-
-            <h3>Debug Player Cards</h3>
-
-@foreach(var card in ViewBag.PlayerCaptured)
-{
-    <div>
-        @card.ImageFileName
-        -
-        @card.Type
-    </div>
-}
         }
 
         @if (!gameOver)
