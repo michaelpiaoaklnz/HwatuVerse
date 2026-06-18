@@ -1,0 +1,265 @@
+@{
+    bool gameOver =
+        ViewBag.DeckCount == 0 &&
+        ViewBag.PlayerHand.Count == 0 &&
+        ViewBag.ComputerHand.Count == 0;
+}
+
+<div class="game-layout single-board">
+
+    <main class="game-main">
+
+        @if (TempData["Message"] != null)
+        {
+            <div class="toast-message">
+                @TempData["Message"]
+            </div>
+        }
+
+        <div class="score-bar">
+            <div>Computer</div>
+            <div>@ViewBag.DeckCount Cards Left</div>
+            <div>You</div>
+        </div>
+
+        @if (!gameOver)
+        {
+            <div class="turn-bar">
+                Current Turn: @ViewBag.CurrentTurn
+            </div>
+        }
+
+        @if (gameOver)
+        {
+            <div class="game-over-box">
+                Game Over
+                <a href="/Home/NewGame" class="new-game-link">New Game</a>
+            </div>
+
+            <h3>Debug Player Cards</h3>
+
+@foreach(var card in ViewBag.PlayerCaptured)
+{
+    <div>
+        @card.ImageFileName
+        -
+        @card.Type
+    </div>
+}
+        }
+
+        @if (!gameOver)
+        {
+            <section class="game-section">
+                <h2>Computer Hand</h2>
+
+                <div class="cards-area center">
+                    @foreach (var card in ViewBag.ComputerHand)
+                    {
+                        <div class="card-back"></div>
+                    }
+                </div>
+            </section>
+
+            <section class="game-section">
+                <h2>Field Cards</h2>
+
+                <div class="cards-area center">
+                    @foreach (var card in ViewBag.FieldCards)
+                    {
+                        <img src="/cards/@card.ImageFileName" class="card-img" />
+                    }
+                </div>
+            </section>
+
+            <section class="game-section">
+                <h2>Your Hand</h2>
+
+                <div class="cards-area center">
+                    @foreach (var card in ViewBag.PlayerHand)
+                    {
+                        if (ViewBag.CurrentTurn == "Player")
+                        {
+                            <a href="/Home/PlayCard?cardId=@card.Id">
+                                <img src="/cards/@card.ImageFileName"
+                                     class="card-img player-card" />
+                            </a>
+                        }
+                        else
+                        {
+                            <img src="/cards/@card.ImageFileName"
+                                 class="card-img disabled-card" />
+                        }
+                    }
+                </div>
+            </section>
+        }
+
+        <section class="captured-row">
+            <div class="captured-box">
+                <h2>Your Captured</h2>
+
+                <div class="captured-cards horizontal">
+                    @foreach (var card in ViewBag.PlayerCaptured)
+                    {
+                        <img src="/cards/@card.ImageFileName"
+                             class="captured-card" />
+                    }
+                </div>
+            </div>
+
+            <div class="captured-box">
+                <h2>Computer Captured</h2>
+
+                <div class="captured-cards horizontal">
+                    @foreach (var card in ViewBag.ComputerCaptured)
+                    {
+                        <img src="/cards/@card.ImageFileName"
+                             class="captured-card" />
+                    }
+                </div>
+            </div>
+        </section>
+
+        @if (gameOver)
+        {
+            <section class="score-receipt-row">
+
+                <div class="score-receipt">
+                    <h2>Your Score Receipt</h2>
+
+                    <table>
+                        <tr>
+                            <th>Category</th>
+                            <th>Count</th>
+                            <th>Score</th>
+                        </tr>
+                        <tr>
+                            <td>Bright</td>
+                            <td>@ViewBag.PlayerScore.BrightCount</td>
+                            <td>@ViewBag.PlayerScore.BrightScore</td>
+                        </tr>
+                        <tr>
+                            <td>Godori</td>
+                            <td>@ViewBag.PlayerScore.GodoriCount</td>
+                            <td>@ViewBag.PlayerScore.GodoriScore</td>
+                        </tr>
+                        <tr>
+                            <td>Animal</td>
+                            <td>@ViewBag.PlayerScore.AnimalCount</td>
+                            <td>@ViewBag.PlayerScore.AnimalScore</td>
+                        </tr>
+                        <tr>
+                            <td>Red Ribbons</td>
+                            <td>@ViewBag.PlayerScore.RedRibbonCount</td>
+                            <td>@ViewBag.PlayerScore.RedRibbonScore</td>
+                        </tr>
+                        <tr>
+                            <td>Blue Ribbons</td>
+                            <td>@ViewBag.PlayerScore.BlueRibbonCount</td>
+                            <td>@ViewBag.PlayerScore.BlueRibbonScore</td>
+                        </tr>
+                        <tr>
+                            <td>Grass Ribbons</td>
+                            <td>@ViewBag.PlayerScore.GrassRibbonCount</td>
+                            <td>@ViewBag.PlayerScore.GrassRibbonScore</td>
+                        </tr>
+                        <tr>
+                            <td>Ribbon Base</td>
+                            <td>@ViewBag.PlayerScore.RibbonCount</td>
+                            <td>@ViewBag.PlayerScore.RibbonScore</td>
+                        </tr>
+                        <tr>
+                            <td>Junk</td>
+                            <td>@ViewBag.PlayerScore.JunkCount</td>
+                            <td>@ViewBag.PlayerScore.JunkScore</td>
+                        </tr>
+                        <tr>
+                            <td>Rain Bright</td>
+                            <td>@(ViewBag.PlayerScore.HasRainBright ? "Yes" : "No")</td>
+                            <td>-</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td>Total</td>
+                            <td></td>
+                            <td>@ViewBag.PlayerScore.TotalScore</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="score-receipt">
+                    <h2>Computer Score Receipt</h2>
+
+                    <table>
+                        <tr>
+                            <th>Category</th>
+                            <th>Count</th>
+                            <th>Score</th>
+                        </tr>
+                        <tr>
+                            <td>Bright</td>
+                            <td>@ViewBag.ComputerScore.BrightCount</td>
+                            <td>@ViewBag.ComputerScore.BrightScore</td>
+                        </tr>
+                        <tr>
+                            <td>Godori</td>
+                            <td>@ViewBag.ComputerScore.GodoriCount</td>
+                            <td>@ViewBag.ComputerScore.GodoriScore</td>
+                        </tr>
+                        <tr>
+                            <td>Animal</td>
+                            <td>@ViewBag.ComputerScore.AnimalCount</td>
+                            <td>@ViewBag.ComputerScore.AnimalScore</td>
+                        </tr>
+                        <tr>
+                            <td>Red Ribbons</td>
+                            <td>@ViewBag.ComputerScore.RedRibbonCount</td>
+                            <td>@ViewBag.ComputerScore.RedRibbonScore</td>
+                        </tr>
+                        <tr>
+                            <td>Blue Ribbons</td>
+                            <td>@ViewBag.ComputerScore.BlueRibbonCount</td>
+                            <td>@ViewBag.ComputerScore.BlueRibbonScore</td>
+                        </tr>
+                        <tr>
+                            <td>Grass Ribbons</td>
+                            <td>@ViewBag.ComputerScore.GrassRibbonCount</td>
+                            <td>@ViewBag.ComputerScore.GrassRibbonScore</td>
+                        </tr>
+                        <tr>
+                            <td>Ribbon Base</td>
+                            <td>@ViewBag.ComputerScore.RibbonCount</td>
+                            <td>@ViewBag.ComputerScore.RibbonScore</td>
+                        </tr>
+                        <tr>
+                            <td>Junk</td>
+                            <td>@ViewBag.ComputerScore.JunkCount</td>
+                            <td>@ViewBag.ComputerScore.JunkScore</td>
+                        </tr>
+                        <tr>
+                            <td>Rain Bright</td>
+                            <td>@(ViewBag.ComputerScore.HasRainBright ? "Yes" : "No")</td>
+                            <td>-</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td>Total</td>
+                            <td></td>
+                            <td>@ViewBag.ComputerScore.TotalScore</td>
+                        </tr>
+                    </table>
+                </div>
+
+            </section>
+        }
+
+    </main>
+
+</div>
+
+@if (!gameOver
+        && ViewBag.CurrentTurn == "Computer"
+        && ViewBag.ComputerHand.Count > 0)
+{
+    <meta http-equiv="refresh"
+          content="1;url=/Home/ComputerPlay" />
+}
